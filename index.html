@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CalcVerse - Advanced Scientific Calculator</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+    <div id="loader">
+
+<h1>CALCVERSE</h1>
+
+<p>Loading Advanced Toolkit...</p>
+
+</div>
+
+<div class="background">
+
+<div class="circle c1"></div>
+<div class="circle c2"></div>
+<div class="circle c3"></div>
+
+<div class="equation eq1">E = mc²</div>
+<div class="equation eq2">π = 3.14159</div>
+<div class="equation eq3">sin²x + cos²x = 1</div>
+<div class="equation eq4">∫ x² dx</div>
+<div class="equation eq5">a²+b²=c²</div>
+<div class="equation eq6">Σ(x)</div>
+<div class="equation eq7">lim x→∞</div>
+<div class="equation eq8">√x</div>
+<div class="equation eq9">f(x)=x²+2x+1</div>
+<div class="equation eq10">∂/∂x</div>
+<div class="equation eq11">Matrix[3×3]</div>
+<div class="equation eq12">cosθ</div>
+<div class="equation eq13">tanθ</div>
+<div class="equation eq14">log₂(x)</div>
+<div class="equation eq15">∫ sin(x) dx</div>
+<div class="equation eq16">x⁴ + y⁴</div>
+<div class="equation eq17">det(A)=0</div>
+<div class="equation eq18">e^(iπ)+1=0</div>
+<div class="equation eq19">∇·F=0</div>
+<div class="equation eq20">P(A|B)</div>
+<div class="equation eq21">dy/dx</div>
+<div class="equation eq22">∑ n²</div>
+</div>
+
+<div class="container">
+
+<header>
+
+<div>
+<h1>CalcVerse</h1>
+<p>Advanced Scientific Calculator & Math Toolkit</p>
+</div>
+
+<div class="top-buttons">
+<button id="themeBtn">
+<i class="fas fa-moon"></i>
+</button>
+</div>
+
+</header>
+<div class="dashboard">
+
+<aside class="sidebar">
+
+<h2>Tools</h2>
+
+<button onclick="showCalculator()">🧮 Calculator</button>
+<button onclick="showBMI()">❤️ BMI</button>
+<button onclick="showAge()">🎂 Age</button>
+<button onclick="showConverter()">📏 Converter</button>
+<button onclick="showFinance()">💰 Finance</button>
+<button onclick="showGraph()">📈 Graph</button>
+
+<div class="clock-card">
+    <h3>Time</h3>
+    <p id="clock"></p>
+</div>
+<div class="clock-card">
+<h3>Total Calculations</h3>
+<p id="calcCount">0</p>
+</div>
+
+</aside>
+
+<main class="main-panel">
+<div id="calculatorSection">
+<div class="display-card">
+
+<input
+type="text"
+id="display"
+readonly>
+
+</div>
+
+
+<div class="calculator-grid">
+
+<button onclick="clearDisplay()">AC</button>
+<button onclick="backspace()">⌫</button>
+<button onclick="appendValue('(')">(</button>
+<button onclick="appendValue(')')">)</button>
+<button onclick="percentage()">%</button>
+
+<button onclick="memoryClear()">MC</button>
+<button onclick="memoryRecall()">MR</button>
+<button onclick="memoryAdd()">M+</button>
+<button onclick="memorySub()">M-</button>
+<button onclick="insertPi()">π</button>
+
+<button onclick="appendValue('7')">7</button>
+<button onclick="appendValue('8')">8</button>
+<button onclick="appendValue('9')">9</button>
+<button onclick="appendValue('/')">÷</button>
+<button onclick="sqrt()">√</button>
+
+<button onclick="appendValue('4')">4</button>
+<button onclick="appendValue('5')">5</button>
+<button onclick="appendValue('6')">6</button>
+<button onclick="appendValue('*')">×</button>
+<button onclick="square()">x²</button>
+
+<button onclick="appendValue('1')">1</button>
+<button onclick="appendValue('2')">2</button>
+<button onclick="appendValue('3')">3</button>
+<button onclick="appendValue('-')">−</button>
+<button onclick="cube()">x³</button>
+
+<button onclick="appendValue('0')">0</button>
+<button onclick="appendValue('.')">.</button>
+<button onclick="calculate()">=</button>
+<button onclick="appendValue('+')">+</button>
+<button onclick="factorial()">x!</button>
+
+<button onclick="sinFunc()">sin</button>
+<button onclick="cosFunc()">cos</button>
+<button onclick="tanFunc()">tan</button>
+<button onclick="logFunc()">log</button>
+<button onclick="lnFunc()">ln</button>
+<button onclick="exportHistory()">Export</button>
+
+</div>
+
+
+</div>
+<div class="extra-tools">
+
+    <div id="bmiSection" style="display:none;">
+
+<div class="tool-card">
+<h3>BMI Calculator</h3>
+
+<input type="number" id="weight" placeholder="Weight (kg)">
+<input type="number" id="height" placeholder="Height (cm)">
+
+<button onclick="calculateBMI()">
+Calculate BMI
+</button>
+
+<p id="bmiResult"></p>
+
+</div>
+
+</div>
+<div id="converterSection" style="display:none;">
+
+<div class="tool-card">
+
+<h3>📏 Unit Converter</h3>
+
+<input
+type="number"
+id="unitValue"
+placeholder="Enter Value">
+
+<select id="fromUnit">
+
+<option value="meter">Meter</option>
+<option value="kilometer">Kilometer</option>
+<option value="centimeter">Centimeter</option>
+<option value="millimeter">Millimeter</option>
+<option value="inch">Inch</option>
+<option value="foot">Foot</option>
+<option value="yard">Yard</option>
+<option value="mile">Mile</option>
+
+</select>
+
+<select id="toUnit">
+
+<option value="meter">Meter</option>
+<option value="kilometer">Kilometer</option>
+<option value="centimeter">Centimeter</option>
+<option value="millimeter">Millimeter</option>
+<option value="inch">Inch</option>
+<option value="foot">Foot</option>
+<option value="yard">Yard</option>
+<option value="mile">Mile</option>
+
+</select>
+
+<button onclick="convertUnits()">
+Convert
+</button>
+
+<p id="converterResult"></p>
+
+</div>
+
+</div>
+
+<div id="ageSection" style="display:none;">
+
+<div class="tool-card">
+
+<h3>Age Calculator</h3>
+
+<input type="date" id="dob">
+
+<button onclick="calculateAge()">
+Calculate Age
+</button>
+
+<p id="ageResult"></p>
+
+</div>
+
+</div>
+<div id="financeSection" style="display:none;">
+
+<div class="tool-card">
+
+<h3>Simple Interest Calculator</h3>
+
+<input type="number" id="principal" placeholder="Principal">
+
+<input type="number" id="rate" placeholder="Rate %">
+
+<input type="number" id="time" placeholder="Time (Years)">
+
+<button onclick="calculateSI()">
+
+Calculate
+
+</button>
+
+<p id="siResult"></p>
+
+</div>
+
+</div>
+<div id="graphSection" style="display:none;">
+
+    <div class="tool-card">
+
+        <h3>📈 Graph Plotter</h3>
+
+        <input type="text"
+               id="graphInput"
+               placeholder="Example: x*x">
+
+        <button onclick="drawGraph()">
+            Plot Graph
+        </button>
+
+        <canvas id="graphCanvas"
+                width="600"
+                height="300">
+        </canvas>
+
+    </div>
+
+</div>
+
+</div>
+
+</main>
+
+<aside class="history-panel">
+
+<div class="history-header">
+<h3>History</h3>
+<button onclick="clearHistory()">Clear</button>
+</div>
+
+<ul id="historyList"></ul>
+
+</aside>
+<footer>
+
+CalcVerse © 2026
+
+Advanced Scientific Calculator & Math Toolkit
+
+</footer>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
